@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Waveeply — Portfolio 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f5f5;
+      --accent: #ffffff;
+      --gray: #1a1a1a;
+      --mid-gray: #2a2a2a;
+      --text-muted: #888;
+      --green: #4ade80;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9000;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(10,10,10,0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 0.95rem 4rem;
+      background: rgba(5,5,5,0.96);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      transform: translateY(0);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.25em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-stripes {
+      position: absolute; right: -60px; top: 50%;
+      transform: translateY(-50%) rotate(15deg);
+      width: 260px; height: 500px;
+      display: flex; gap: 14px;
+      opacity: 0.12;
+    }
+    .hero-bg-stripes span {
+      display: block; width: 22px; height: 100%;
+      background: var(--white); border-radius: 4px;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 13rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s forwards;
+    }
+    .hero-title span {
+      display: block;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.25);
+      color: transparent;
+    }
+    .hero-sub {
+      margin-top: 2.5rem;
+      max-width: 480px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #bbb;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-sub strong { color: var(--white); font-weight: 700; }
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex; gap: 1rem; align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.65s forwards;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,255,255,0.15); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+    .hero-badge {
+      position: absolute; bottom: 2.5rem; right: 4rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding: 1rem 0;
+      background: var(--gray);
+    }
+    .marquee-track {
+      display: flex; gap: 4rem; align-items: center;
+      width: max-content;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .marquee-dot { color: var(--white); font-size: 0.4rem; }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 8rem 4rem; }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 6vw, 6rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SOBRE NOSOTROS ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #bbb;
+      margin-bottom: 1.5rem;
+    }
+    .about-text strong { color: var(--white); }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    .stat-card {
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      background: var(--gray);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .stat-card:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-4px); }
+    .stat-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--white);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .stat-card:hover::before { transform: scaleX(1); }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--white);
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ── CÓMO LO HACEMOS ── */
+    .como-section { background: var(--gray); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .service-card {
+      background: var(--gray);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-card:hover { background: var(--mid-gray); }
+    .service-card:hover .service-arrow { transform: translate(4px, -4px); opacity: 1; }
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: rgba(255,255,255,0.06);
+      margin-bottom: 1.5rem;
+    }
+    .service-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .service-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+    .service-arrow {
+      position: absolute; top: 2rem; right: 2rem;
+      font-size: 1.2rem;
+      color: var(--white);
+      opacity: 0;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    /* ── CHECKLIST SERVICES ── */
+    .checklist-section { background: var(--black); }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .checklist-block {
+      background: var(--gray);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 2.5rem;
+    }
+    .checklist-block-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .checklist-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--white);
+      transition: padding-left 0.2s;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item:hover { padding-left: 0.5rem; }
+    .check-icon {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.7rem;
+    }
+
+    /* ── VISIÓN & MISIÓN ── */
+    .vision-section {
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .vm-card {
+      padding: 7rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .vm-card:first-child {
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .vm-bg-num {
+      position: absolute; bottom: -2rem; right: 1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 12rem;
+      line-height: 1;
+      color: rgba(255,255,255,0.03);
+      user-select: none;
+    }
+    .vm-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .vm-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .vm-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #bbb;
+      max-width: 380px;
+    }
+
+    /* ── POR QUÉ ── */
+    .why-section {
+      background: var(--gray);
+      text-align: center;
+      padding: 8rem 4rem;
+    }
+    .why-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 9rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+    }
+    .why-title .outlined {
+      -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+      color: transparent;
+    }
+    .why-sub {
+      font-size: 1.2rem;
+      color: #bbb;
+      max-width: 500px;
+      margin: 0 auto 4rem;
+      line-height: 1.7;
+    }
+    .why-pills {
+      display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center;
+      margin-top: 3rem;
+    }
+    .pill {
+      padding: 0.6rem 1.4rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #ccc;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .pill:hover { border-color: var(--white); color: var(--white); background: rgba(255,255,255,0.05); }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      background: var(--black);
+      padding: 9rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: 'W';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40vw;
+      line-height: 1;
+      color: rgba(255,255,255,0.02);
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      user-select: none;
+    }
+    .cta-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 8rem);
+      line-height: 0.95;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .cta-sub {
+      font-size: 1.1rem;
+      color: #aaa;
+      margin-bottom: 3rem;
+      max-width: 420px;
+      margin-left: auto; margin-right: auto;
+      line-height: 1.7;
+    }
+    .cta-wa {
+      display: inline-flex; align-items: center; gap: 1rem;
+      padding: 1.2rem 3rem;
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Barlow', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 3px;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-wa:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(255,255,255,0.15); }
+    .cta-wa svg { width: 22px; height: 22px; }
+    .cta-contact-detail {
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+    .cta-contact-detail span { color: var(--white); font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--gray);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 3rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.25em;
+      color: var(--white);
+    }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 1rem 1.4rem;
+        top: 0;
+        transform: translateY(0) !important;
+        will-change: auto;
+      }
+
+      nav.scrolled {
+        padding: 0.9rem 1.4rem;
+      }
+
+      .nav-links { display: none; }
+      section { padding: 5rem 1.8rem; }
+      .hero { padding: 7rem 1.8rem 4rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .checklist-grid { grid-template-columns: 1fr; }
+      .vision-section { grid-template-columns: 1fr; }
+      .vm-card:first-child { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .vm-card { padding: 4rem 1.8rem; }
+      footer { flex-direction: column; padding: 2.5rem 1.8rem; text-align: center; }
+      .footer-links { justify-content: center; }
+      .cta-section { padding: 6rem 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">WAVEEPLY</a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#vision">Visión</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-stripes">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <p class="hero-eyebrow">Portfolio 2026 — Agencia de Marketing</p>
+  <h1 class="hero-title">
+    WAVEEPLY
+  </h1>
+  <p class="hero-sub">
+    Somos una agencia de marketing enfocada en <strong>crear estrategias que conectan marcas con personas.</strong> Combinamos análisis, creatividad y posicionamiento para ayudar a negocios a crecer.
+  </p>
+  <div class="hero-cta">
+    <a href="#contacto" class="btn-primary">
+      Hablemos
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#servicios" class="btn-outline">Ver servicios</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">ESTRATEGIA</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">CREATIVIDAD</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">POSICIONAMIENTO</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">BRANDING VISUAL</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">META ADS</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">GOOGLE ADS</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">COMMUNITY MANAGER</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">FILMAKING</span><span class="marquee-dot">●</span>
+    <!-- repeat for seamless loop -->
+    <span class="marquee-item">ESTRATEGIA</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">CREATIVIDAD</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">POSICIONAMIENTO</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">BRANDING VISUAL</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">META ADS</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">GOOGLE ADS</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">COMMUNITY MANAGER</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">FILMAKING</span><span class="marquee-dot">●</span>
+  </div>
+</div>
+
+<!-- SOBRE NOSOTROS -->
+<section id="nosotros" style="background: var(--black);">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p class="section-eyebrow">Sobre nosotros</p>
+      <h2 class="section-title">CÓMO<br>LO HACEMOS</h2>
+      <p>Trabajamos desde la <strong>identidad visual</strong> hasta la estrategia comercial y digital, construyendo marcas sólidas, modernas y con objetivos claros.</p>
+      <p>Nuestra metodología combina análisis profundo del mercado, creatividad de alto impacto y posicionamiento estratégico para llevar tu negocio al siguiente nivel.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-num">360°</div>
+        <div class="stat-label">Estrategia integral</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-num">2X</div>
+        <div class="stat-label">Alcance digital</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-num">CIM</div>
+        <div class="stat-label">Comunicación integrada</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-4">
+        <div class="stat-num">ROI</div>
+        <div class="stat-label">Foco en resultados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO LO HACEMOS – CARDS -->
+<section id="servicios" class="como-section">
+  <div class="reveal">
+    <p class="section-eyebrow">Nuestro proceso</p>
+    <h2 class="section-title">ESTRATEGIA +<br>CREATIVIDAD +<br>POSICIONAMIENTO</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-arrow">↗</div>
+      <h3 class="service-title">Análisis del mercado</h3>
+      <p class="service-desc">Estudiamos el entorno competitivo, identificamos oportunidades y definimos el terreno sobre el que va a crecer tu marca.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-arrow">↗</div>
+      <h3 class="service-title">Segmentación / Público objetivo</h3>
+      <p class="service-desc">Determinamos con precisión a quién le hablamos, cómo piensa y qué necesita para diseñar mensajes que realmente conectan.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-arrow">↗</div>
+      <h3 class="service-title">Branding Visual</h3>
+      <p class="service-desc">Construimos identidades visuales coherentes, modernas y memorables que reflejan el alma de tu negocio.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-arrow">↗</div>
+      <h3 class="service-title">Posicionamiento</h3>
+      <p class="service-desc">Ubicamos tu marca donde debe estar: en la mente de tu audiencia y por encima de la competencia.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">05</div>
+      <div class="service-arrow">↗</div>
+      <h3 class="service-title">Estrategias Push & Pull</h3>
+      <p class="service-desc">Activamos campañas que empujan al mercado y atraen audiencias cualificadas para generar demanda real y sostenida.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">06</div>
+      <div class="service-arrow">↗</div>
+      <h3 class="service-title">Estrategias CIM & PIM</h3>
+      <p class="service-desc">Comunicación Integrada de Marketing y gestión de información de producto para una presencia coherente en todos los canales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST SERVICIOS -->
+<section class="checklist-section">
+  <div class="reveal" style="margin-bottom: 3rem;">
+    <p class="section-eyebrow">Portfolio de servicios</p>
+    <h2 class="section-title">TODO LO QUE<br>NECESITÁS</h2>
+  </div>
+  <div class="checklist-grid">
+    <div class="checklist-block reveal">
+      <div class="checklist-block-title">Estrategia &amp; Marketing</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Análisis del mercado</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Segmentación / Público objetivo</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Branding Visual</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Posicionamiento</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Estrategias Push &amp; Pull</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Estrategias CIM &amp; PIM</div>
+    </div>
+    <div class="checklist-block reveal reveal-delay-2">
+      <div class="checklist-block-title">Contenido &amp; Publicidad</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Fotografía / Filmaking</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Community Manager</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Campañas publicitarias Meta Ads</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Google Ads</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIÓN & MISIÓN -->
+<div id="vision" class="vision-section">
+  <div class="vm-card reveal">
+    <div class="vm-bg-num">01</div>
+    <div class="vm-label">Nuestra visión</div>
+    <h2 class="vm-title">MÁS QUE<br>VERSE BIEN</h2>
+    <p class="vm-text">Una marca no solo debe verse bien, sino <strong style="color:var(--white)">transmitir, conectar y posicionarse estratégicamente.</strong></p>
+  </div>
+  <div class="vm-card reveal reveal-delay-2">
+    <div class="vm-bg-num">02</div>
+    <div class="vm-label">Nuestra misión</div>
+    <h2 class="vm-title">IMPULSAR<br>TU MARCA</h2>
+    <p class="vm-text">Impulsar marcas mediante <strong style="color:var(--white)">estrategias creativas, posicionamiento digital y contenido de alto impacto,</strong> ayudando a cada negocio a crecer, diferenciarse y conectar con su audiencia.</p>
+  </div>
+</div>
+
+<!-- POR QUÉ WAVEEPLY -->
+<section class="why-section">
+  <p class="section-eyebrow reveal">¿Por qué elegirnos?</p>
+  <h2 class="why-title reveal">
+    ¿POR QUÉ<br><span class="outlined">WAVEEPLY?</span>
+  </h2>
+  <p class="why-sub reveal">Transformamos ideas en marcas con identidad, estrategia e impacto.</p>
+  <div class="why-pills reveal">
+    <span class="pill">Identidad de marca</span>
+    <span class="pill">Estrategia digital</span>
+    <span class="pill">Contenido de alto impacto</span>
+    <span class="pill">Resultados medibles</span>
+    <span class="pill">Enfoque creativo</span>
+    <span class="pill">Presencia omnicanal</span>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="contacto" class="cta-section">
+  <p class="cta-eyebrow reveal">¿Listo para crecer?</p>
+  <h2 class="cta-title reveal">HABLEMOS<br>HOY</h2>
+  <p class="cta-sub reveal">Contanos sobre tu negocio y te mostramos cómo podemos llevar tu marca al siguiente nivel.</p>
+  <div class="reveal">
+    <a href="https://instagram.com/waveeply" target="_blank" rel="noopener" class="cta-wa">
+      📷
+      Seguinos en Instagram
+    </a>
+  </div>
+  
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">WAVEEPLY</div>
+  <nav class="footer-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#vision">Visión</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <p class="footer-copy">© 2026 Waveeply. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+
+  // Navbar fijo con efecto al scrollear
+  const navbar = document.querySelector('nav');
+
+  let ticking = false;
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        if (window.scrollY > 40) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+        ticking = false;
+      });
+
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
